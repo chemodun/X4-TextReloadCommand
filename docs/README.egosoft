@@ -18,6 +18,11 @@ Reload every text file of the game and of all enabled extensions while the game 
 [*] It is available via Steam - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339]Print Extension List[/url]
 [*] Or via the Nexus Mods - [url=https://www.nexusmods.com/x4foundations/mods/2191]Print Extension List[/url]
 [/list]
+[*] Optional: [b]Lua Log API[/b], to write the mod's log lines as plain UI lines instead of error blocks. Version [b]1.00[/b] and upper.
+[list]
+[*] It is available via Steam - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3823580916]Lua Log API[/url]
+[*] Or via the Nexus Mods - [url=https://www.nexusmods.com/x4foundations/mods/2473]Lua Log API[/url]
+[/list]
 [*] Optional: [b]Options Helper[/b] with the [b]Mod Support APIs[/b] by [url=https://next.nexusmods.com/profile/sirnukes?gameId=2659]SirNukes[/url], for the in-game options page. Versions [b]1.10[/b] and [b]1.95[/b] and upper. Without them the settings are changed through the chat commands.
 [list]
 [*] Available via Steam - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3715253556]Options Helper[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2042901274]SirNukes Mod Support APIs[/url]
@@ -27,11 +32,12 @@ Reload every text file of the game and of all enabled extensions while the game 
 [size=130][u]Limitations[/u][/size]
 [list]
 [*] This mod requires a [b]Protected UI Mode[/b] in the Extensions settings to be disabled.
-[*] Windows game only: the native Linux build is not supported, the reload command answers with a message and does nothing. The Windows game running on Linux through Proton or Wine should work.
+[*] Works with the Windows game (also on Linux through Proton or Wine) and with the native Linux build. The native Linux build is supported from game version 9.00: on an older one the reload command may answer with a reason and do nothing.
 [*] A reload only adds and updates texts, it never removes them: a text id or a whole page removed from a file, or a page whose id was changed, stays in the game with its last text until the next start.
 [*] Mission Director scripts that write a text as [b]{page,id}[/b] keep the old text until [b]/refreshmd[/b]. Scripts that use [b]readtext[/b] get the new one at once.
 [*] Most of the UI shows the new text the next time a menu is drawn, but a UI extension that copied its texts when it was loaded keeps the old ones. For the best result run [b]/reloadui[/b] after the reload, the same way [b]/refreshmd[/b] is recommended for texts used in Mission Director scripts.
 [*] Only the text files already known to the game are re-read: a text file added to an extension while the game runs may not be found.
+[*] When the game stopped during the first reload on a game version, the command is not tried again on that version and answers with that reason.
 [/list]
 [size=130][u]Installation[/u][/size]
 
@@ -68,6 +74,19 @@ With [b]Options Helper[/b] installed, the mod adds a [b]Text Reload Command[/b] 
 [/list]
 [size=130][u]Changelog[/u][/size]
 
+[size=125][u][1.01] - 2026-11-30[/u][/size]
+[list]
+[*] [b]Added[/b]
+[list]
+[*] Support of the native Linux build of the game.
+[*] Optional [b]Lua Log API[/b] support for the log lines.
+[/list]
+[*] [b]Fixed[/b]
+[list]
+[*] Every game load and [b]/reloadui[/b] took about 12 seconds longer with the mod installed.
+[*] An error in the log from the start menu.
+[/list]
+[/list]
 [size=125][u][1.00] - 2026-10-11[/u][/size]
 [list]
 [*] [b]Added[/b]
