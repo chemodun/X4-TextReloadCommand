@@ -16,6 +16,9 @@ Reload every text file of the game and of all enabled extensions while the game 
 - Optional: `Print Extension List`, to record the game version and the enabled extensions in the log. Version `1.00` and upper.
   - It is available via Steam - [Print Extension List](https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339)
   - Or via the Nexus Mods - [Print Extension List](https://www.nexusmods.com/x4foundations/mods/2191)
+- Optional: `Lua Log API`, to write the mod's log lines as plain UI lines instead of error blocks. Version `1.00` and upper.
+  - It is available via Steam - [Lua Log API](https://steamcommunity.com/sharedfiles/filedetails/?id=3823580916)
+  - Or via the Nexus Mods - [Lua Log API](https://www.nexusmods.com/x4foundations/mods/2473)
 - Optional: `Options Helper` with the `Mod Support APIs` by [SirNukes](https://next.nexusmods.com/profile/sirnukes?gameId=2659), for the in-game options page. Versions `1.10` and `1.95` and upper. Without them the settings are changed through the chat commands.
   - Available via Steam - [Options Helper](https://steamcommunity.com/sharedfiles/filedetails/?id=3715253556) and [SirNukes Mod Support APIs](https://steamcommunity.com/sharedfiles/filedetails/?id=2042901274)
   - Or via the Nexus Mods - [Options Helper](https://www.nexusmods.com/x4foundations/mods/2089) and [Mod Support APIs](https://www.nexusmods.com/x4foundations/mods/503)
@@ -23,11 +26,12 @@ Reload every text file of the game and of all enabled extensions while the game 
 ## Limitations
 
 - This mod requires a `Protected UI Mode` in the Extensions settings to be disabled.
-- Windows game only: the native Linux build is not supported, the reload command answers with a message and does nothing. The Windows game running on Linux through Proton or Wine should work.
+- Works with the Windows game (also on Linux through Proton or Wine) and with the native Linux build. The native Linux build is supported from game version 9.00: on an older one the reload command may answer with a reason and do nothing.
 - A reload only adds and updates texts, it never removes them: a text id or a whole page removed from a file, or a page whose id was changed, stays in the game with its last text until the next start.
 - Mission Director scripts that write a text as `{page,id}` keep the old text until `/refreshmd`. Scripts that use `readtext` get the new one at once.
 - Most of the UI shows the new text the next time a menu is drawn, but a UI extension that copied its texts when it was loaded keeps the old ones. For the best result run `/reloadui` after the reload, the same way `/refreshmd` is recommended for texts used in Mission Director scripts.
 - Only the text files already known to the game are re-read: a text file added to an extension while the game runs may not be found.
+- When the game stopped during the first reload on a game version, the command is not tried again on that version and answers with that reason.
 
 ## Installation
 
@@ -63,6 +67,15 @@ With `Options Helper` installed, the mod adds a `Text Reload Command` page to `S
 - [EGOSOFT](https://www.egosoft.com) - for the X series.
 
 ## Changelog
+
+### [1.01] - 2026-11-30
+
+- **Added**
+  - Support of the native Linux build of the game.
+  - Optional `Lua Log API` support for the log lines.
+- **Fixed**
+  - Every game load and `/reloadui` took about 12 seconds longer with the mod installed.
+  - An error in the log from the start menu.
 
 ### [1.00] - 2026-10-11
 

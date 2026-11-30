@@ -3,11 +3,11 @@
   id="ws_3817444504"
   name="Text Reload Command"
   author="Chem O`Dun"
-  version="100"
-  date="2026-10-11"
+  version="101"
+  date="2026-11-30"
   save="false"
   sync="false"
-  lastupdate="1791675156"
+  lastupdate="1796074782"
   description="Chat commands /reloadtext and /rtx reload every text file of the game and the extensions while the game runs.">
   <text language="7"
     description="Chat commands /reloadtext and /rtx reload every text file of the game and the extensions while the game runs."></text>
@@ -60,4 +60,5 @@
   <dependency id="ws_2042901274" optional="true" name="SirNukes Mod Support APIs" version="195"></dependency>
   <dependency id="ws_3715253556" optional="true" name="Options Helper" version="110"></dependency>
   <dependency id="ws_3770927339" optional="true" name="Print Extension List" version="100"></dependency>
+  <dependency id="ws_3823580916" optional="true" name="Lua Log API" version="100"></dependency>
 </content>
